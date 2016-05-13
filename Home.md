@@ -15,7 +15,7 @@ Jet is a template engine that was designed to be easy to use and fast.
 
 The syntax has many similarities with the Go text/template template language, and the main diferences are, that we support template inheritance, simple C like expressions,pipelines can be used only in actions ex:{{expre|pipe|pipe}}, and all templates are file based, there is no "define","template" and "with" actions.
 
-TODO: add link to syntax page
+[Syntax documentation](https://github.com/CloudyKit/jet/wiki/Jet-template-Syntax)
 
 #### Easy to use
 
