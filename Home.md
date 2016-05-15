@@ -42,7 +42,6 @@ All error messages are tied to the file and line of the node executing the actio
 #### Template inheritance
 
 In Jet you can extends, import and include templates.
-* When extends all blocks from the template that you extends will be available for you even the ones that
-he import or extends, and when you extends a template when you execute the template the root of the extended template is used as the entry point
-* When import a template all blocks of the imported template will be available in your template.
-* When include the template is invoked all blocks available in your template will be available in the include template.
+* When extend, all blocks from the template that you extends will be available for your template even the ones that he import or extends, also the root of the extended template is used as the entry point when executing. 
+* When import a template, all blocks of the imported template will be available in your template.
+* When include a template, the template will be invoked and all blocks available in your template will be available in the included template.
