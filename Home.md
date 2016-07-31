@@ -1,47 +1,39 @@
-What is ?
+What is Jet?
 ===
 
 Jet is a template engine that was designed to be easy to use and fast.
 
- - [x] Simple and familiar syntax
- - [x] Easy to use
- - [x] Dynamic
- - [x] Fast and light
- - [x] Useful error messages
- - [x] Template inheritance
- - [x] Powerful
+ - [x] simple and familiar syntax
+ - [x] easy to use
+ - [x] dynamic
+ - [x] fast and light
+ - [x] useful error messages
+ - [x] template inheritance
+ - [x] powerful
 
 #### Simple and familiar syntax
 
-The syntax has many similarities with the Go text/template template language, and the main diferences are, that we support template inheritance, simple C like expressions,pipelines can be used only in actions ex:{{expre|pipe|pipe}}, and all templates are file based, there is no "define","template" and "with" actions.
-
-[Syntax documentation](https://github.com/CloudyKit/jet/wiki/Jet-template-Syntax)
-
-#### Easy to use
-
-How to use:
-
-1. Create a Set and specify the lookup directories
-2. Call load template with the template name, the template will be loaded and cached, templates are loaded as they are need, ex: if your template extends, import or include an other template when loading your template those templates will be also loaded.
-3. Call to load template return the loaded template or a cached template you use this function to get templates by name when needed.
-4. You have the template you only need to invoke template execute with an writer, passing a var map and the context.
-5. Done!
+The syntax has many similarities with Go's text/template templating language. The main differences are:
+- support for template inheritance
+- simple C-like expressions
+- pipelines can only be used in actions (i.e. `{{ expression|pipe|pipe }}`)
+- all templates are file based – there are no "define", "template" or "with" actions
 
 #### Dynamic
 
-Templates can extends a template and import blocks from another and every thing just works, in that way you can create a template library, layout templates and the application templates extending a layout and importing blocks like menu, buttons from library template.
+Templates can extend a template (known as a layout) and import blocks from another and everything just works, that way you can create a template library, layout templates and the application templates.
 
 #### Fast and light
 
-The engine was design to be fast and light we can do that by avoid unnecessary allocations and a fast runtime.
+The engine was designed to be fast and light by avoiding unnecessary allocations and a fast runtime.
 
 #### Useful error messages
 
-All error messages are tied to the file and line of the node executing the action or expression, and all message are descriptive in than way you can know exactly what is wrong.
+All error messages are tied to the file and line of the node executing the action or expression, and all message are descriptive so you know exactly what's wrong.
 
 #### Template inheritance
 
-In Jet you can extends, import and include templates.
-* When extend, all blocks from the template that you extends will be available for your template even the ones that he import or extends, also the root of the extended template is used as the entry point when executing. 
-* When import a template, all blocks of the imported template will be available in your template.
-* When include a template, the template will be invoked and all blocks available in your template will be available in the included template.
+In Jet you can extend, import and include templates:
+* when extending, all blocks from the template that you extend will be available for your template even the ones that it imports or extends, also the root of the extended template is used as the entry point when executing
+* when importing a template, all blocks of the imported template will be available in your template
+* When including a template, the template will be invoked and all blocks available in your template will be available in the included template
