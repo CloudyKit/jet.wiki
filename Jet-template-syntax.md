@@ -1,4 +1,4 @@
-# Jet Template Syntax
+# Jet template syntax
 
 The examples on this page use this struct definition when referring to the `user` variable:
 ```go
