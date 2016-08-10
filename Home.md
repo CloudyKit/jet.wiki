@@ -3,6 +3,17 @@ Jet v2
 
 This is the documentation for Jet v2. You can find the documentation for v1 [[here|V1-Documentation]].
 
+v2's syntax is slightly different in a few places – read the [[upgrade to v2|Upgrade-to-v2]] guide.
+
+### What's new in v2?
+
+ - much more powerful `{{block}}` and `{{yield}}` constructs, allowing local variables, default variables as well as wrapping
+ - fast functions that are up to 50% faster than normal functions; the built-in `len` and `isset` functions are implemented as fast functions (read more in the new [[Advanced|Advanced]] section)
+ - simple string concatenation in templates obviate the need for `sprintf`-like functions: `{{ "build."+someString+".your-string" }}`
+ - `isset` can now be used to check for the existence of a key in a map (works both with the var map as well as the context)
+
+### What does Jet have to offer?
+
 Jet is a template engine that was designed to be easy to use and fast.
 
  - [x] simple and familiar syntax
