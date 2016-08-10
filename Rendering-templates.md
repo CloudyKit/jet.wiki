@@ -52,7 +52,7 @@ Loading a template parses it and all included, imported or extended templates â€
 
 ### Reloading a template in development
 
-While developing a website or web app in go it'd be nice to not cache the result after loading a template so you can leave your go app running and still make incremental changes to the template(s). For this jet includes a development mode which disables caching the templates:
+While developing a website or web app in Go it'd be nice to not cache the result after loading a template so you can leave your Go app running and still make incremental changes to the template(s). For this Jet includes a development mode which disables caching the templates:
 ```go
   View.SetDevelopmentMode(true)
 ```

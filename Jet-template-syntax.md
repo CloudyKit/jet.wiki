@@ -37,13 +37,13 @@ Comments begin with `{*` and end with `*}`.
 
 #### Function calls
 
-When passing data via the variable map or the context, functions can be called like in go.
+When passing data via the variable map or the context, functions can be called like in Go.
 
 ```HTML
   The user's name is {{ user.Fullname() }}.
 ```
 
-You may also pass parameters to these functions just like in go.
+You may also pass parameters to these functions just like in Go.
 
 #### Accessing struct members, maps, slices, and arrays
 
@@ -52,7 +52,7 @@ Accessing struct members:
   The user's firstname is {{ user.Firstname }}.
 ```
 
-Accessing maps, slices, and arrays is the same as in go:
+Accessing maps, slices, and arrays is the same as in Go:
 ```go
 The test map's value is {{ testMap["testKey"] }}.
 The test slice's value is {{ testSlice[0] }}.
@@ -61,7 +61,7 @@ The test slice's value is {{ testSlice[0] }}.
 
 #### Iterating over maps and slices with `range`
 
-`range` is like a for range in go:
+`range` is like a for range in Go:
 ```HTML
 {{range .}}
 {{end}}
@@ -84,7 +84,7 @@ Finally, ranges can have an `else` block which are executed when the range has n
 
 #### `if`, `else`, and `else if`
 
-Finally, you have the `if` control structures at your disposal which work exactly the same way as in go:
+Finally, you have the `if` control structures at your disposal which work exactly the same way as in Go:
 ```HTML
 {{if expression}}
 {{end}}
