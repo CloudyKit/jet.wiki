@@ -1,5 +1,7 @@
-What is Jet?
+Jet v2
 ===
+
+This is the documentation for Jet v2. You can find the documentation for v1 [[here|V1-Documentation]].
 
 Jet is a template engine that was designed to be easy to use and fast.
 
