@@ -50,7 +50,7 @@ Jet loads templates relative to the lookup directory; to load the `login.jet` te
 
 Loading a template parses it and all included, imported or extended templates – and caches the result so parsing only happens once.
 
-### Reloading a template in development
+#### Reloading a template in development
 
 While developing a website or web app in Go it'd be nice to not cache the result after loading a template so you can leave your Go app running and still make incremental changes to the template(s). For this Jet includes a development mode which disables caching the templates:
 ```go
@@ -59,7 +59,7 @@ While developing a website or web app in Go it'd be nice to not cache the result
 
 Be advised to disable the development mode on staging and in production to achieve maximum performance.
 
-### Passing variables when executing a template
+#### Passing variables when executing a template
 
 When executing a template you are passing the `io.Writer` object as well as the variable map and a context. Both of these will be explained next.
 
