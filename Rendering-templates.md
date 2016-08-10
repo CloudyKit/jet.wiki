@@ -11,7 +11,7 @@ In the »Getting started« section on the wiki's homepage we had this piece of c
   }
   var w bytes.Buffer // needs to conform to io.Writer interface (like gin's context.Writer for example)
   vars := map[string]interface{}
-  if err = t.Execute(w, vars, nil); err != nil {
+  if err = t.Execute(&w, vars, nil); err != nil {
       // error when executing template
   }
 ```

@@ -93,7 +93,7 @@ You may also use your favorite tool to vendor the library (git-freeze, git submo
   }
   var w bytes.Buffer // needs to conform to io.Writer interface (like gin's context.Writer for example)
   vars := map[string]interface{}
-  if err = t.Execute(w, vars, nil); err != nil {
+  if err = t.Execute(&w, vars, nil); err != nil {
       // error when executing template
   }
 ```
