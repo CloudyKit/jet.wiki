@@ -101,7 +101,7 @@ You may also use your favorite tool to vendor the library (git-freeze, git submo
 ```
 Template execution is synchronous and `w` will contain the rendered template's content. We didn't have any variables or data in this simple example so the `vars` map was empty (can also just pass nil here), as was the data (last parameter). Learn more about loading and executing templates in the section [Rendering templates](#rendering-templates) below.
 
-Now that you know the basics, read on for a closer look at the syntax, learn how to add global variables and functions and see all the built-in functions available to you in every template.
+Now that you know the basics, read on for a closer look at the syntax, learn how to add [global variables and functions](#global-variables-and-functions) and see all the [built-in functions](#built-in-functions) available to you in every template.
 
 
 ### Jet template syntax
