@@ -1,7 +1,7 @@
 Rendering templates
 ===
 
-In the »Getting started« section on the wiki's homepage we had this piece of code as the last step to execute a template:
+In the [Getting started](Home#getting-started) section we had this piece of code as the last step to execute a template:
 
 ```go
   templateName := "home.jet"
