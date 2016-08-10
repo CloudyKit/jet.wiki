@@ -99,7 +99,7 @@ You may also use your favorite tool to vendor the library (git-freeze, git submo
       // error when executing template
   }
 ```
-Template execution is synchronous and `w` will contain the rendered template's content. We didn't have any variables or data in this simple example so the `vars` map was empty (can also just pass nil here), as was the data (last parameter). Learn more about loading and executing templates in the section »Rendering templates« below.
+Template execution is synchronous and `w` will contain the rendered template's content. We didn't have any variables or data in this simple example so the `vars` map was empty (can also just pass nil here), as was the data (last parameter). Learn more about loading and executing templates in the section [Rendering templates](#rendering-templates) below.
 
 Now that you know the basics, read on for a closer look at the syntax, learn how to add global variables and functions and see all the built-in functions available to you in every template.
 
@@ -131,7 +131,7 @@ vars := map[string]interface{
 t.Execute(w, vars, nil)
 ```
 
-Learn more about the variable map and the context in the section »Rendering templates« below.
+Learn more about the variable map and the context in the section [Rendering templates](#rendering-templates) below.
 
 #### Comments
 
@@ -207,7 +207,7 @@ Finally, you have the `if` control structures at your disposal which work exactl
 
 #### isset / len
 
-See the section »Built-in functions« below.
+See the section [Built-in functions](#built-in-functions) below.
 
 #### Defining `block`s
 
@@ -287,7 +287,7 @@ One example to define a block and immediately invoke it:
 
 ### Global variables and functions
 
-For a list of all built-in functions see the section »Built-in functions« below.
+For a list of all built-in functions see the section [Built-in functions](#built-in-functions) below.
 
 Global variables and functions are added directly to the `Set` you created and initialized with the template lookup directories. The `Set` should only be created once and be available for the duration of your program's runtime. Anything you add must not depend on individual requests and also be safe to be called from multiple goroutines simultaneously.
 
@@ -338,7 +338,7 @@ View.AddGlobal("version", "v1.1.145")
 
 Some functions are available to you in every template. They may be in invoked as regular functions (`lower("TEST") // "test"`) or, which is preferred, as pipelines which also allows chaining: `{{ "test  "|upper|trimSpace }} // "TEST"`.
 
-For documentation on how to add your own (global) functions see the section »Global variables and functions« above.
+For documentation on how to add your own (global) functions see the section [Global variables and functions](#global-variables-and-functions) above.
 
 #### isset / len
 
@@ -368,7 +368,7 @@ These are frequently used. `isset` can be used to check against truthy or falsy 
 
 ### Rendering templates
 
-In the »Getting started« section at the beginning we had this piece of code as the last step to execute a template:
+In the [Getting started](#getting-started) section at the beginning we had this piece of code as the last step to execute a template:
 
 ```go
   templateName := "home.jet"
