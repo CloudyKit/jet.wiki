@@ -14,14 +14,16 @@ Jet understands a lot of expressions. Some you've already seen throughout the do
 {{ (1 + 2) * 3 - 4.1 }} <!-- will print 4.9 -->
 ```
 
-Additionally, you may use `/`, `%`
+Additionally, you may use `/` and `%`.
 
-#### And, or, not, equals
+#### And, or, not, equals, comparison operators
 
 Boolean operations for use in control structures.
 
 ```HTML
 {{ if item == true || !item2 && item3 != "test" }}
+
+{{ if item >= 12.5 || item < 6 }}
 ```
 
 #### Variable declaration
@@ -30,7 +32,7 @@ Go-like variable declaration is also supported.
 
 ```HTML
 {{ item := items[1] }}
-{{ item2 := .[""] }} <!-- also works on the context -->
+{{ item2 := .["test"] }} <!-- also works on the context -->
 ```
 
 #### Strings
