@@ -108,10 +108,10 @@ See [[built-in functions|Built-in-functions]].
 You can think of blocks as partials or pieces of a template that you can invoke by name.
 
 ```HTML
-{{block menu}}
+{{block menu()}}
   <ul>
     {{range items}} {* `items` must be defined before this block is executed via `yield` *}
-      <li>{{ .Text }}{{if len(.Children)}}{{yield menu .Children}}{{end}}</li>
+      <li>{{ .Text }}{{if len(.Children)}}{{yield menu() .Children}}{{end}}</li>
     {{end}}
   </ul>
 {{end}}
@@ -131,17 +131,17 @@ When you yield blocks in a layout you may override those blocks in your template
 <!DOCTYPE html>
 <html>
   <head>
-    <title>{{yield title}}</title>
+    <title>{{yield title()}}</title>
   </head>
   <body>
-    {{yield body}}
+    {{yield body()}}
   </body>
 </html>
 
 <!-- file: "views/home.jet" -->
 {{extends "layouts/application.jet"}}
-{{block title}}My title{{end}}
-{{block body}}
+{{block title()}}My title{{end}}
+{{block body()}}
   <main>
     This content will be yielded in the layout above.
   </main>
@@ -151,10 +151,10 @@ When you yield blocks in a layout you may override those blocks in your template
 Importing a template makes the defined blocks available for you to yield and use in your template:
 ```HTML
   <!-- file: "views/common/_menu.jet" -->
-  {{block menu}}
+  {{block menu()}}
     <ul>
       {{range .}} {* set the context appropriately *}
-        <li>{{ .Text }}{{if len(.Children)}}{{yield menu .Children}}{{end}}</li>
+        <li>{{ .Text }}{{if len(.Children)}}{{yield menu() .Children}}{{end}}</li>
       {{end}}
     </ul>
   {{end}}
@@ -162,9 +162,9 @@ Importing a template makes the defined blocks available for you to yield and use
   <!-- file: "views/home.jet" -->
   {{extends "layouts/application.jet"}}
   {{import "common/_menu.jet"}}
-  {{block body}}
+  {{block body()}}
     {* yield invokes the block by name; you can pass an expression to be used as the context or the current context is passed *}
-    {{yield menu navItems}}
+    {{yield menu() navItems}}
     <main>
       Content.
     </main>
@@ -174,6 +174,6 @@ Importing a template makes the defined blocks available for you to yield and use
 One example to define a block and immediately invoke it:
 ```HTML
 {* when you define a block in a template that's not imported and pass an additional expression like ".Header" this is equivalent to: define the block and invoke the block with expression *}
-{{block pageHeader .Header}}
+{{block pageHeader() .Header}}
 {{end}}
 ```

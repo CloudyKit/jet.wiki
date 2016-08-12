@@ -84,13 +84,13 @@ You may also use your favorite tool to vendor the library (git-freeze, git submo
   <html>
     <head></head>
     <body>
-      {{yield body}}
+      {{yield body()}}
     </body>
   </html>
 
   <!-- file: "views/home.jet" -->
   {{extends "layouts/application.jet"}}
-  {{block body}}
+  {{block body()}}
     <main>
       This content will be yielded in the layout above.
     </main>
