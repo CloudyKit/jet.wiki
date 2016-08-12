@@ -3,17 +3,16 @@ Jet template syntax
 
 The examples on this page use this struct definition when referring to the `user` variable:
 ```go
-  // User model
-  type User struct {
-      Email     string
-      Firstname string
-      Lastname  string
+// User model
+type User struct {
+    Email     string
+    Firstname string
+    Lastname  string
+}
 
-  }
-
-  func (u *User) Fullname() string {
-      return fmt.Sprintf("%s %s", u.Firstname, u.Lastname)
-  }
+func (u *User) Fullname() string {
+    return fmt.Sprintf("%s %s", u.Firstname, u.Lastname)
+}
 ```
 
 It was passed to the template when executing it like this:
