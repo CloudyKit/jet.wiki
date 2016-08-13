@@ -49,4 +49,4 @@ func (t *tTODO) Render(r *jet.Runtime) {
 
 #### Custom ranger with `jet.Ranger`
 
-An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L42).
+An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L43).
