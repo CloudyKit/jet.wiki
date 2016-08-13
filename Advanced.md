@@ -46,3 +46,7 @@ func (t *tTODO) Render(r *jet.Runtime) {
   r.Write([]byte(fmt.Sprintf("TODO: %s (done: %s)", t.Text, done)))
 }
 ```
+
+#### Custom ranger with `jet.Ranger`
+
+An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L42).
