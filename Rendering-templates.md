@@ -32,6 +32,7 @@ Imagine this tree of templates in your project folder:
     │   ├── _footer.jet
     │   └── _menu.jet
     ├── auth
+    │   ├── _logo.jet
     │   └── login.jet
     ├── home.jet
     └── layouts

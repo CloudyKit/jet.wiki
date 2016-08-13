@@ -9,9 +9,9 @@ v2's syntax is slightly different in a few places – read the [[upgrade to v2|U
 
  - much more powerful `{{block}}` and `{{yield}}` constructs, allowing local variables, default variables as well as wrapping ([read more](Jet-template-syntax#new-in-v2-local-block-variables-with-defaults-and-wrapping-at-invocation-time))
  - fast functions that are up to 50% faster than normal functions; the built-in `len` and `isset` functions are implemented as fast functions (read more in the new [[Advanced|Advanced]] section)
- - simple string concatenation in templates obviate the need for `sprintf`-like functions: `{{ "build."+someString+".your-string" }}`
- - `isset` can now be used to check for the existence of a key in a map (works both with the var map as well as the context)
- - templates can now also be included relatively and without the extension; provided the templates' filenames end with `.jet`, `.html.jet` or `.jet.html`
+ - simple string concatenation in templates obviate the need for `sprintf`-like functions: `{{ "build."+someString+".your-string" }}` (see [here](Expressions#new-in-v2-string-concatenation))
+ - `isset` can now be used to check for the existence of a key in a map (works both with the var map as well as the context, see [here](Jet-template-syntax#new-in-v2-check-for-map-key-existence) and [here](Built-in-functions#new-in-v2-check-for-map-key-existence))
+ - templates can now also be imported/included relatively and without the extension; provided the templates' filenames end with `.jet`, `.html.jet` or `.jet.html` ([read more](Jet-template-syntax#new-in-v2-relative-template-lookup))
 
 ### What does Jet have to offer?
 

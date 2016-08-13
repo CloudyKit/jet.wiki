@@ -182,7 +182,7 @@ Performance when using this extensively is good because the blocks are parsed an
 
 To sum up: put these blocks in a "\_form\_fields.jet" template, include it in your layout and build up your own block library to DRY up your templates!
 
-#### Extending, importing, and yielding
+#### Extending, importing, including and yielding
 
 Finally, let's cover extending, importing, and including a template as well as yielding blocks.
 
@@ -234,9 +234,41 @@ Importing a template makes the defined blocks available for you to yield and use
   {{end}}
 ```
 
-One example to define a block and immediately invoke it:
+Including a template is the same as using partials in other template languages. All local and global variables are available to you in the included template and passing a context can be done by specifying it as the last argument in the `{{include}}` statement (as always, the context is optional):
 ```HTML
-{* when you define a block in a template that's not imported and pass an additional expression like ".Header" this is equivalent to: define the block and invoke the block with expression *}
+  <!-- file: "views/users/_user.jet" -->
+  <div class="user">
+    {{ .Firstname }} {{ .Lastname }}: {{ .Email }}
+  </div>
+
+  <!-- file: "views/users/index.jet" -->
+  {{extends "layouts/application.jet"}}
+  {{block body()}}
+    {{range user := users}}
+      {{include "users/_user.jet" user}}
+    {{end}}
+  {{end}}
+```
+
+When you define a block in a template that's not imported and pass an additional expression like ".Header" this is equivalent to: define the block and invoke the block with expression. Here's an example:
+```HTML
 {{block pageHeader() .Header}}
+  {{ .Title }}
 {{end}}
 ```
+
+##### New in v2: relative template lookup
+
+Given the directory tree described in the [Rendering templates section](Rendering-templates#loading-a-template) it's now possible to import and include templates relative to the template that's importing/including them:
+```HTML
+  <!-- file: "views/auth/_logo.jet" -->
+  <img src="{{ .LogoURL }}" />
+
+  <!-- file: "views/auth/login.jet" -->
+  {{extends "layouts/application.jet"}}
+  {{block body()}}
+    {{include "_logo" company}}
+  {{end}}
+```
+
+Also new is that you may leave out the template filename's extension if it ends with `.jet`, `.html.jet` or `.jet.html`.
