@@ -9,6 +9,13 @@ For documentation on how to add your own (global) functions see [[global variabl
 
 These are frequently used. `isset` can be used to check against truthy or falsy expressions, whereas `len` can count elements in arrays, channels, slices, maps, and strings. When used on a struct argument it returns the number of fields.
 
+##### New in v2: check for map key existence
+```HTML
+{{isset(.["non_existant_key"]) ? "key does exist" : "key does not exist"}} <!-- will print "key does not exist" -->
+```
+
+The example above uses the context but of course this also works with maps registered on the variable map.
+
 #### from go's `strings` package
 - lower (`strings.ToLower`)
 - upper (`strings.ToUpper`)

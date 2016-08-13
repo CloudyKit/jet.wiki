@@ -43,6 +43,12 @@ Simple strings can be printed or transformed via pipelines.
 {{ "HELLO WORLD"|lower }} <!-- will print "hello world" -->
 ```
 
+##### New in v2: string concatenation
+
+```HTML
+{{ "HELLO"+" WORLD!" }} <!-- will print "HELLO WORLD!" -->
+```
+
 #### Pipelines
 
 Pipelines can be expressed in a few different ways:

@@ -19,7 +19,7 @@ It was passed to the template when executing it like this:
 ```go
 vars := map[string]interface{
   "user":      &User{Firstname: "Michael", Lastname: "Jones"},
-  "testMap":   map[string]string{"testKey": "value"},
+  "testMap":   map[string]string{"testKey": "test-value"},
   "testSlice": []string{"value1", "value2"},
 }
 t.Execute(w, vars, nil)
@@ -99,6 +99,13 @@ Finally, you have the `if` control structures at your disposal which work exactl
 {{end}}
 ```
 
+##### New in v2: check for map key existence
+```HTML
+{{if v, ok := testMap["testKey"]; ok}}
+  {{ v }} <!-- will print "test-value" -->
+{{end}}
+```
+
 #### isset / len
 
 See [[built-in functions|Built-in-functions]].
@@ -118,6 +125,62 @@ You can think of blocks as partials or pieces of a template that you can invoke 
 ```
 
 Keep in mind that the place where you define a block is also the place where it's invoked; if that's not what you want then you have to put it in another template and import it. Read on in the next section to better understand what this means.
+
+##### New in v2: local block variables with defaults and wrapping at invocation time
+
+In version 2 blocks and yields are now more powerful – here's an example to illustrate:
+```HTML
+{{block inputField(type="text", label, id, value="", required=false)}}
+  <div class="form-field">
+    <label for="{{ id }}">{{ label }}</label>
+    <input type="{{ type }}" value="{{ value }}" id="{{ id }}" {{if required}}required{{end}} />
+  </div>
+{{end}}
+```
+
+Blocks now have parameters and can also have a default value. You may use just about all expressions as default values – even local or global variables (i.e. for form errors) as well as `isset` and function expressions. Parameters without a default value need to be passed when yielding these blocks.
+
+Yielding works like this:
+```HTML
+{{yield inputField(id="firstname", label="First name", required=true)}}
+
+<!-- produces the following output -->
+<div class="form-field">
+  <label for="firstname">First name</label>
+  <input type="text" value="" id="firstname" required />
+</div>
+```
+
+Because the parameters are named, their order is irrelevant; even better, you can see what parameters you're passing without constantly having to look up the order.
+
+Yielding has one more trick up its sleeve in v2 and that's wrapping at invocation time:
+```HTML
+{{block cols(class="col-md-12", wrapInContainer=false, wrapInRow=true)}}
+  {{if wrapInContainer}}<div class="container">{{end}}
+    {{if wrapInRow}}<div class="row">{{end}}
+      <div class="{{ class }}">{{yield content}}</div>
+    {{if wrapInRow}}</div>{{end}}
+  {{if wrapInContainer}}</div>{{end}}
+{{end}}
+```
+
+Notice the `{{yield content}}` above. It contains the HTML you pass when yielding the block, making wrapping possible. The yield syntax is only slightly different, here's how to invoke the `cols` block:
+```HTML
+{{yield cols(class="col-xs-12") content}} <!-- <= notice the additional »content« at the end of the yield -->
+  <p>This content will be wrapped.</p>
+{{end}}
+
+<!-- produces the following output -->
+<div class="row">
+  <div class="col-xs-12">
+    <p>This content will be wrapped.</p>
+  </div>
+</div>
+```
+
+Performance when using this extensively is good because the blocks are parsed and cached upon the first import.
+
+To sum up: put these blocks in a "\_form\_fields.jet" template, include it in your layout and build up your own block library to DRY up your templates!
 
 #### Extending, importing, and yielding
 

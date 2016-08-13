@@ -7,7 +7,7 @@ v2's syntax is slightly different in a few places – read the [[upgrade to v2|U
 
 ### What's new in v2?
 
- - much more powerful `{{block}}` and `{{yield}}` constructs, allowing local variables, default variables as well as wrapping
+ - much more powerful `{{block}}` and `{{yield}}` constructs, allowing local variables, default variables as well as wrapping ([read more](Jet-template-syntax#new-in-v2-local-block-variables-with-defaults-and-wrapping-at-invocation-time))
  - fast functions that are up to 50% faster than normal functions; the built-in `len` and `isset` functions are implemented as fast functions (read more in the new [[Advanced|Advanced]] section)
  - simple string concatenation in templates obviate the need for `sprintf`-like functions: `{{ "build."+someString+".your-string" }}`
  - `isset` can now be used to check for the existence of a key in a map (works both with the var map as well as the context)
