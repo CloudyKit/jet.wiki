@@ -29,7 +29,7 @@ Tell Jet how many arguments your function is supposed to take (pass -1 for min/m
 
 #### Custom renderer with `jet.Renderer`
 
-An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L55).
+An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L54).
 
 ```go
 type tTODO struct {
@@ -49,4 +49,4 @@ func (t *tTODO) Render(r *jet.Runtime) {
 
 #### Custom ranger with `jet.Ranger`
 
-An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L43).
+An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L42).
