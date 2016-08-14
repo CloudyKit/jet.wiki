@@ -66,7 +66,7 @@ As you can see, chaining is easier when using the pipe, pipes also accept parame
 
 #### Slice expressions
 
-You may `range` over parts of a slice using the Go-like `[start:end]` syntax. The end is
+You may `range` over parts of a slice using the Go-like `[start:end]` syntax. The end is non-inclusive.
 ```HTML
 {{range v := .[1:3]}}{{ v }}{{end}} <!-- context is []string{"0", "1", "2", "3"}, will print "12" -->
 ```
