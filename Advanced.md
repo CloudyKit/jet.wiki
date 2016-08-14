@@ -25,7 +25,7 @@ views.AddGlobalFunc("base64", func(a jet.Arguments) reflect.Value {
 })
 ```
 
-Tell Jet how many arguments your function is supposed to take (pass -1 for min/max if they are 0 or unlimited), it will panic with a descriptive error message if used incorrectly in a template. Via `a.Get(index)` you may request an argument by its index.
+Tell Jet how many arguments your function is supposed to take (pass -1 for min/max if they are 0 or unlimited) – it will panic with a descriptive error message if used incorrectly in a template. Via `a.Get(index)` you may request an argument by its index.
 
 #### Custom renderer with `jet.Renderer`
 
@@ -50,3 +50,33 @@ func (t *tTODO) Render(r *jet.Runtime) {
 #### Custom ranger with `jet.Ranger`
 
 An example of this is in the example project, see the [main.go](https://github.com/CloudyKit/jet/blob/master/example/main.go#L42).
+
+#### Custom escape handling using `SafeWriter`
+
+When you're taking advantage of Jet's auto-escaping a `SafeWriter` function is passed upon instantiation of the `jet.Set`, the default created with `jet.NewHTMLSet("your/views/directory")` is Go's `template.HTMLEscape` function. Escape functions get the writer and the bytes to be written as parameters. If you want to disable auto-escaping or handle it in a special way you may provide a custom escape function like this:
+
+```go
+func RawWriter(w io.Writer, b []byte) {
+  w.Write(b)
+}
+
+var views = jet.NewSet(jet.SafeWriter(RawWriter), "./views")
+```
+
+The other way to use custom escape functions is to use them as filters in your templates. The core library does this in the same way because both the `raw` and the `unsafe` filters are custom escape functions (take a look into the [default.go](https://github.com/CloudyKit/jet/blob/master/default.go#L50) file). Adding your own is easy:
+
+```go
+var views = jet.NewHTMLSet("./views")
+views.AddGlobal("specialEscape", jet.SafeWriter(func(w io.Writer, b []byte) {
+  // special escape handling
+  // then write your bytes into the writer:
+  w.Write(b)
+}))
+```
+Use it in your templates as filters:
+```HTML
+{{ "funky user-generated content in need of escaping"|specialEscape }}
+{{ specialEscape: "funky user-generated content in need of escaping" }}
+```
+
+As explained in the [pipelines section](Expressions#pipelines) escape functions need to be the last statement when chaining or there cannot be any more filters when using the prefix version.

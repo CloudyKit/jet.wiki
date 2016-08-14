@@ -58,6 +58,13 @@ Pipelines can be expressed in a few different ways:
 
 As you can see, chaining is easier when using the pipe, pipes also accept parameters, and the prefix call has a lower precedence than the pipe.
 
+Please note that when you're using a [custom escape handler](Advanced#custom-escape-handling-using-safewriter) or the `raw`/`unsafe` filters these need to be passed last. In the examples above they can only be used as the last pipeline. If you're using the prefix version then there cannot be any pipelines in the statement:
+```HTML
+{{ "hello"|upper|raw }} <!-- valid -->
+{{ raw:"hello" }}       <!-- valid -->
+{{ raw:"hello"|upper }} <!-- invalid -->
+```
+
 #### Ternary expression
 
 ```HTML
