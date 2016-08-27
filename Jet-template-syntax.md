@@ -250,6 +250,19 @@ Including a template is the same as using partials in other template languages. 
   {{end}}
 ```
 
+If you're not sure whether the template you want to include does actually exist, you can use the new `{{includeIfExists}}` statement. It does not panic or throw an error when the template does not exist. It also comes in a second form that returns a boolean so you can react to the template not existing and fall back to default content. This might be good for CMSs and the like. Here's an example:
+```HTML
+  {{extends "layouts/application.jet"}}
+  {{block body()}}
+    {{includeIfExists "sidebars/"+user.ID+".jet" user}} <!-- no content if the template does not exist -->
+
+    {{if ok := includeIfExists("sidebars/"+user.ID, user); !ok}} <!-- the second argument is the context (optional) -->
+      <p>The template does not exist.</p>
+    {{end}}
+  {{end}}
+```
+You may also use this in a `{{block}}` definition.
+
 When you define a block in a template that's not imported and pass an additional expression like ".Header" this is equivalent to: define the block and invoke the block with expression. Here's an example:
 ```HTML
 {{block pageHeader() .Header}}
