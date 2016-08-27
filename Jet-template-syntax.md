@@ -32,7 +32,7 @@ Learn more about the variable map and the context over in [[rendering templates|
 Comments begin with `{*` and end with `*}`.
 
 ```HTML
-  {* this is a comment *}
+{* this is a comment *}
 ```
 
 #### Function calls
@@ -40,7 +40,7 @@ Comments begin with `{*` and end with `*}`.
 When passing data via the variable map or the context, functions can be called like in Go.
 
 ```HTML
-  The user's name is {{ user.Fullname() }}.
+The user's name is {{ user.Fullname() }}.
 ```
 
 You may also pass parameters to these functions just like in Go.
@@ -49,7 +49,7 @@ You may also pass parameters to these functions just like in Go.
 
 Accessing struct members:
 ```HTML
-  The user's firstname is {{ user.Firstname }}.
+The user's firstname is {{ user.Firstname }}.
 ```
 
 Accessing maps, slices, and arrays is the same as in Go:
@@ -213,53 +213,53 @@ When you yield blocks in a layout you may override those blocks in your template
 
 Importing a template makes the defined blocks available for you to yield and use in your template:
 ```HTML
-  <!-- file: "views/common/_menu.jet" -->
-  {{block menu()}}
-    <ul>
-      {{range .}} {* set the context appropriately *}
-        <li>{{ .Text }}{{if len(.Children)}}{{yield menu() .Children}}{{end}}</li>
-      {{end}}
-    </ul>
-  {{end}}
+<!-- file: "views/common/_menu.jet" -->
+{{block menu()}}
+  <ul>
+    {{range .}} {* set the context appropriately *}
+      <li>{{ .Text }}{{if len(.Children)}}{{yield menu() .Children}}{{end}}</li>
+    {{end}}
+  </ul>
+{{end}}
 
-  <!-- file: "views/home.jet" -->
-  {{extends "layouts/application.jet"}}
-  {{import "common/_menu.jet"}}
-  {{block body()}}
-    {* yield invokes the block by name; you can pass an expression to be used as the context or the current context is passed *}
-    {{yield menu() navItems}}
-    <main>
-      Content.
-    </main>
-  {{end}}
+<!-- file: "views/home.jet" -->
+{{extends "layouts/application.jet"}}
+{{import "common/_menu.jet"}}
+{{block body()}}
+  {* yield invokes the block by name; you can pass an expression to be used as the context or the current context is passed *}
+  {{yield menu() navItems}}
+  <main>
+    Content.
+  </main>
+{{end}}
 ```
 
 Including a template is the same as using partials in other template languages. All local and global variables are available to you in the included template and passing a context can be done by specifying it as the last argument in the `{{include}}` statement (as always, the context is optional):
 ```HTML
-  <!-- file: "views/users/_user.jet" -->
-  <div class="user">
-    {{ .Firstname }} {{ .Lastname }}: {{ .Email }}
-  </div>
+<!-- file: "views/users/_user.jet" -->
+<div class="user">
+  {{ .Firstname }} {{ .Lastname }}: {{ .Email }}
+</div>
 
-  <!-- file: "views/users/index.jet" -->
-  {{extends "layouts/application.jet"}}
-  {{block body()}}
-    {{range user := users}}
-      {{include "users/_user.jet" user}}
-    {{end}}
+<!-- file: "views/users/index.jet" -->
+{{extends "layouts/application.jet"}}
+{{block body()}}
+  {{range user := users}}
+    {{include "users/_user.jet" user}}
   {{end}}
+{{end}}
 ```
 
 If you're not sure whether the template you want to include does actually exist, you can use the new `{{includeIfExists}}` statement. It does not panic or throw an error when the template does not exist. It also comes in a second form that returns a boolean so you can react to the template not existing and fall back to default content. This might be good for CMSs and the like. Here's an example:
 ```HTML
-  {{extends "layouts/application.jet"}}
-  {{block body()}}
-    {{includeIfExists "sidebars/"+user.ID+".jet" user}} <!-- no content if the template does not exist -->
+{{extends "layouts/application.jet"}}
+{{block body()}}
+  {{includeIfExists "sidebars/"+user.ID+".jet" user}} <!-- no content if the template does not exist -->
 
-    {{if ok := includeIfExists("sidebars/"+user.ID, user); !ok}} <!-- the second argument is the context (optional) -->
-      <p>The template does not exist.</p>
-    {{end}}
+  {{if ok := includeIfExists("sidebars/"+user.ID, user); !ok}} <!-- the second argument is the context (optional) -->
+    <p>The template does not exist.</p>
   {{end}}
+{{end}}
 ```
 You may also use this in a `{{block}}` definition.
 
@@ -274,14 +274,14 @@ When you define a block in a template that's not imported and pass an additional
 
 Given the directory tree described in the [Rendering templates section](Rendering-templates#loading-a-template) it's now possible to import and include templates relative to the template that's importing/including them:
 ```HTML
-  <!-- file: "views/auth/_logo.jet" -->
-  <img src="{{ .LogoURL }}" />
+<!-- file: "views/auth/_logo.jet" -->
+<img src="{{ .LogoURL }}" />
 
-  <!-- file: "views/auth/login.jet" -->
-  {{extends "layouts/application.jet"}}
-  {{block body()}}
-    {{include "_logo" company}}
-  {{end}}
+<!-- file: "views/auth/login.jet" -->
+{{extends "layouts/application.jet"}}
+{{block body()}}
+  {{include "_logo" company}}
+{{end}}
 ```
 
 Also new is that you may leave out the template filename's extension if it ends with `.jet`, `.html.jet` or `.jet.html`.
