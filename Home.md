@@ -71,7 +71,7 @@ import (
     "github.com/CloudyKit/jet"
 )
 
-var View = jet.NewHTMLSet("./views")) // relative path to the Go file where this code is located
+var View = jet.NewHTMLSet("./views")) // relative to the current working directory from where this code is run
 
 // may also use an absolute path:
 var root, _ = os.Getwd()
