@@ -10,7 +10,7 @@ In the [Getting started](Home#getting-started) section we had this piece of code
       // template could not be loaded
   }
   var w bytes.Buffer // needs to conform to io.Writer interface (like gin's context.Writer for example)
-  vars := map[string]interface{}
+  vars := make(jet.VarMap)
   if err = t.Execute(&w, vars, nil); err != nil {
       // error when executing template
   }
@@ -64,7 +64,7 @@ Be advised to disable the development mode on staging and in production to achie
 
 When executing a template you are passing the `io.Writer` object as well as the variable map and a context. Both of these will be explained next.
 
-The variable map is a `map[string]interface{}` for variables you want to access by name in your templates. You may also use the provided `jet.VarMap` which has a convenience method `Set(key, value)`:
+The variable map is a `jet.VarMap` for variables you want to access by name in your templates. Use the convenience method `Set(key, value)` to add variables:
 ```go
 vars := make(jet.VarMap)
 vars.Set("user", &User{})

@@ -98,7 +98,7 @@ var View = jet.NewHTMLSet(filepath.Join(root, "views"))
 {{end}}
 ```
 
-4. Execute the template. You'll be providing the template with variables (`map[string]interface{}`), data (`interface{}`) and most importantly, an `io.Writer` for the template to be rendered into. Anything that conforms to that interface can be passed; examples include a simple `bytes.Buffer`, Gin's `context.Writer`, or `http.ResponseWriter` in the case of Goji or if you're using the standard library's `http` package.
+4. Execute the template. You'll be providing the template with variables (`jet.VarMap`), data (`interface{}`) and most importantly, an `io.Writer` for the template to be rendered into. Anything that conforms to that interface can be passed; examples include a simple `bytes.Buffer`, Gin's `context.Writer`, or `http.ResponseWriter` in the case of Goji or if you're using the standard library's `http` package.
 ```go
 templateName := "home.jet"
 t, err := View.GetTemplate(templateName)
@@ -106,7 +106,7 @@ if err != nil {
     // template could not be loaded
 }
 var w bytes.Buffer // needs to conform to io.Writer interface (like gin's context.Writer for example)
-vars := map[string]interface{}
+vars := make(jet.VarMap)
 if err = t.Execute(&w, vars, nil); err != nil {
     // error when executing template
 }
