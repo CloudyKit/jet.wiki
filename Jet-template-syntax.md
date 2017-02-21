@@ -17,11 +17,10 @@ func (u *User) Fullname() string {
 
 It was passed to the template when executing it like this:
 ```go
-vars := map[string]interface{
-  "user":      &User{Firstname: "Michael", Lastname: "Jones"},
-  "testMap":   map[string]string{"testKey": "test-value"},
-  "testSlice": []string{"value1", "value2"},
-}
+vars := make(jet.VarMap)
+vars.Set("user", &User{Firstname: "Michael", Lastname: "Jones"})
+vars.Set("testMap", map[string]string{"testKey": "test-value"})
+vars.Set("testSlice", []string{"value1", "value2"})
 t.Execute(w, vars, nil)
 ```
 
