@@ -76,4 +76,4 @@ Use it in your templates as filters:
 {{ specialEscape: "funky user-generated content in need of escaping" }}
 ```
 
-As explained in the [pipelines section](Expressions#pipelines) escape functions need to be the last statement when chaining or there cannot be any more filters when using the prefix version.
+As explained in the [[pipelines section|3.-Jet-template-syntax#pipelining]] escape functions need to be the last statement when chaining or there cannot be any more filters when using the prefix version.
