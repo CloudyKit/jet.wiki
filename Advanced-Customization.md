@@ -1,6 +1,3 @@
-Advanced
-===
-
 There are a few primitives in Jet that you can use to improve performance or handle certain objects a little differently when it comes to rendering them into a template or iterating over them:
 
 - fast functions by implementing a function with the signature `func(jet.Arguments) reflect.Value`
