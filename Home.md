@@ -52,4 +52,4 @@ In Jet you can extend, import and include templates:
 * when importing a template, all blocks of the imported template will be available in your template
 * When including a template, the template will be invoked and all blocks available in your template will be available in the included template
 
-Time to [[Get Started|1.-Get-Started]] with Jet!
+Time to [[Get Started|1.-Getting-Started]] with Jet!
