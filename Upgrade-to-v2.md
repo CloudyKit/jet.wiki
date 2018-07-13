@@ -27,4 +27,6 @@ New `{{yield}}` syntax:
 
 Here's the regular expression to find all the old block and yield definitions: `{{\s*(block|yield)\s+\w+\s*}}`.
 
-We did this to introduce new features like local variables with defaults as well as wrapping of defined blocks at the time of invocation which you can read all about [here](Jet-template-Syntax#defining-blocks).
+We did this to introduce new features:
+- Local variables with defaults, [here](3.-Jet-template-syntax#defining-a-block).
+- Wrapping of defined blocks at the time of invocation, [here](3.-Jet-template-syntax#wrapping-while-invoking).
