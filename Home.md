@@ -11,7 +11,7 @@ v2's syntax is slightly different in a few places – read the [[upgrade to v2|U
  - fast functions that are up to 50% faster than normal functions; the built-in `len` and `isset` functions are implemented as fast functions ([[read more|5.-Advanced-Customization#fast-functions]])
  - simple string concatenation in templates obviate the need for `sprintf`-like functions: `{{ "build."+someString+".your-string" }}` (see [[here|3.-Jet-template-syntax#string-concatenation]])
  - `isset` can now be used to check for the existence of a key in a map (works both with the var map as well as the context, see [[here|4.-Built-in-functions#isset]])
- - templates can now also be imported/included relatively and without the extension; provided the templates' filenames end with `.jet`, `.html.jet` or `.jet.html` ([[read more|3.-Jet-template-syntax#relative-template-lookup])
+ - templates can now also be imported/included relatively and without the extension; provided the templates' filenames end with `.jet`, `.html.jet` or `.jet.html` ([[read more|3.-Jet-template-syntax#relative-template-lookup]])
 
 ### What does Jet have to offer?
 
